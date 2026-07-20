@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -n '#[0-9A-Fa-f]\\\\{3,6\\\\}' \"/Users/sakethnandanreddykarla/Desktop/Code/profile/index-final.html\")",
+      "Bash(python3 -c ' *)",
+      "Bash(open -a \"Google Chrome\" \"/Users/sakethnandanreddykarla/Desktop/Code/profile/index-final.html\")",
+      "Bash(open \"/Users/sakethnandanreddykarla/Desktop/Code/profile/index-final.html\")"
+    ]
+  }
+}
