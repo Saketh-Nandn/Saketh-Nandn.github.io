@@ -1,0 +1,249 @@
+/* =========================================================
+   KOROSUKE — robot, speech bubble, menu, chat, intro, smoke
+   z-index map: page 2 · nav 900 · intro 1050 · smoke 1060 ·
+   korosuke 1100 · bubble/menu 1110 · chat 1120 · drawer 1200
+   ========================================================= */
+
+/* ---------- robot ---------- */
+.korosuke { position: fixed; z-index: 1100; right: 24px; bottom: 24px; width: 170px; height: 230px; pointer-events: none; }
+.korosuke canvas, .korosuke img { width: 100%; height: 100%; display: block; }
+.korosuke img { object-fit: contain; filter: drop-shadow(0 0 26px rgba(255,180,84,.35)); }
+.korosuke-hit { position: absolute; left: 18%; right: 18%; top: 4%; bottom: 4%; pointer-events: auto; border-radius: 40%; cursor: pointer; }
+.korosuke[data-mode="intro"] .korosuke-hit { pointer-events: none; }
+.korosuke-hit:focus-visible { outline: 2px dashed var(--cyan); }
+.korosuke::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 2%; height: 8%; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,180,84,.35), transparent 70%); filter: blur(4px); pointer-events: none; }
+.korosuke[data-mode="intro"]::after { display: none; }
+
+/* ---------- speech bubble ---------- */
+.bubble {
+  position: fixed; z-index: 1110; width: min(340px, calc(100vw - 32px)); padding: 14px 17px 15px;
+  border-radius: 18px 18px 4px 18px; font-size: 14.5px; line-height: 1.55; color: var(--ink);
+  background: rgba(20,28,46,.86); border: 1px solid rgba(255,180,84,.38);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px -10px rgba(0,0,0,.6), 0 0 30px -10px rgba(255,180,84,.5);
+  transform-origin: bottom left; transition: opacity .25s, transform .3s var(--ease-spring);
+}
+.bubble.out { opacity: 0; transform: scale(.85) translateY(8px); pointer-events: none; }
+.bubble-who { font-size: 10.5px; letter-spacing: .16em; color: var(--cyan); margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; }
+.wave { display: inline-flex; gap: 2px; align-items: center; height: 12px; }
+.wave i { width: 2px; height: 3px; background: var(--cyan); border-radius: 2px; transition: height .08s; }
+.bubble.talking .wave i { animation: wave .5s ease-in-out infinite alternate; }
+.bubble.talking .wave i:nth-child(2) { animation-delay: -.1s; } .bubble.talking .wave i:nth-child(3) { animation-delay: -.3s; } .bubble.talking .wave i:nth-child(4) { animation-delay: -.2s; } .bubble.talking .wave i:nth-child(5) { animation-delay: -.4s; }
+@keyframes wave { from { height: 3px; } to { height: 12px; } }
+.bubble-text .caret { display: inline-block; width: 7px; height: 14px; background: var(--cyan); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.bubble-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.bubble-actions button { font-size: 12.5px; padding: 6px 11px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--surface); }
+.bubble-actions button:hover { border-color: var(--cyan); }
+
+/* ---------- robot menu ---------- */
+.korosuke-menu { position: fixed; z-index: 1110; display: grid; gap: 8px; }
+.korosuke-menu button {
+  display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 14px; font-size: 14px; white-space: nowrap;
+  background: rgba(20,28,46,.92); border: 1px solid rgba(255,180,84,.38); backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px -10px rgba(0,0,0,.6); transition: border-color .2s, transform .2s var(--ease-out);
+}
+.korosuke-menu button:hover { border-color: var(--cyan); transform: translateX(4px); }
+
+/* ---------- chat ---------- */
+.chat {
+  position: fixed; z-index: 1120; right: 210px; bottom: 24px; width: min(380px, calc(100vw - 32px)); height: min(580px, calc(100vh - 120px));
+  display: flex; flex-direction: column; border-radius: 22px; overflow: hidden;
+  background: rgba(17,24,40,.92); border: 1px solid rgba(255,180,84,.35); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.75), 0 0 40px -16px rgba(255,180,84,.6);
+  transform-origin: bottom right;
+}
+.chat-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.chat-head strong { display: block; font-family: var(--f-display); font-size: 15px; }
+.chat-head span { font-size: 10.5px; letter-spacing: .14em; color: var(--green); }
+.chat-avatar { width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #cfd2e6); display: flex; align-items: center; justify-content: center; gap: 5px; position: relative; flex: none; }
+.chat-avatar::before { content: ''; position: absolute; inset: 7px 5px 9px; border-radius: 10px; background: #12121c; }
+.chat-avatar i { position: relative; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 6px var(--cyan); margin-top: -2px; }
+.chat-close { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; font-size: 22px; color: var(--mid); }
+.chat-close:hover { background: var(--surface-2); color: var(--ink); }
+.chat-log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.msg { max-width: 82%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.5; animation: msgIn .3s var(--ease-out); word-wrap: break-word; }
+@keyframes msgIn { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+.msg.bot { align-self: flex-start; background: rgba(255,255,255,.07); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg.user { align-self: flex-end; background: linear-gradient(135deg, var(--cyan), var(--blue)); color: #2A1A05; border-bottom-right-radius: 4px; }
+.msg.user.interim { opacity: .65; }
+.msg.typing { display: inline-flex; gap: 4px; padding: 13px 15px; }
+.msg.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--mid); animation: dot 1.2s infinite; }
+.msg.typing i:nth-child(2) { animation-delay: .15s; } .msg.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 60%, 100% { transform: none; opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+.chat-chips { display: flex; gap: 6px; overflow-x: auto; padding: 4px 14px 10px; scrollbar-width: none; }
+.chat-chips button { flex: none; font-size: 12px; padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(255,180,84,.3); color: #FFD9A6; background: rgba(255,180,84,.06); }
+.chat-chips button:hover { background: rgba(255,180,84,.14); }
+.chat-input { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); align-items: center; }
+.chat-input input { flex: 1; min-width: 0; font: inherit; font-size: 14px; color: var(--ink); background: rgba(15,22,38,.7); border: 1px solid var(--line-2); border-radius: 12px; padding: 11px 13px; }
+.chat-input input:focus { outline: none; border-color: var(--cyan); }
+.mic, .send { position: relative; width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 18px; }
+.mic { background: linear-gradient(135deg, var(--cyan), var(--blue)); box-shadow: 0 0 20px -4px var(--cyan); }
+.mic[disabled] { opacity: .35; cursor: not-allowed; }
+.mic-ring { position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--cyan); opacity: 0; }
+.mic.listening .mic-ring { animation: ring 1.2s ease-out infinite; }
+@keyframes ring { from { opacity: .8; transform: scale(.9); } to { opacity: 0; transform: scale(1.5); } }
+.send { border: 1px solid var(--line-2); font-size: 15px; color: var(--cyan); }
+.chat-privacy { font-size: 10.5px; color: var(--dim); padding: 0 14px 10px; line-height: 1.4; }
+
+/* ---------- intro ---------- */
+.intro { position: fixed; inset: 0; z-index: 1050; background: radial-gradient(640px 520px at 50% 46%, rgba(255,180,84,.13), transparent 70%), rgba(6,9,18,.35); }
+.intro.leaving { pointer-events: none; }
+.intro-boot { position: absolute; top: 34px; left: 0; right: 0; text-align: center; font-size: 12px; letter-spacing: .22em; color: var(--cyan); opacity: .9; padding: 0 16px; }
+.intro-rings i { position: absolute; left: 50%; top: 48%; width: min(640px, 90vw); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(255,180,84,.18); transform: translate(-50%, -50%); animation: spin 40s linear infinite; }
+.intro-rings i:last-child { width: min(800px, 120vw); border-style: dashed; border-color: rgba(156,196,255,.22); animation-direction: reverse; }
+@keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.intro-ask {
+  position: absolute; left: calc(50% + min(170px, 20vw)); top: 16%; width: min(340px, 42vw); padding: 20px 22px; border-radius: 20px 20px 20px 4px;
+  background: rgba(20,28,46,.88); border: 1px solid rgba(255,180,84,.42); backdrop-filter: blur(14px); box-shadow: 0 0 40px -10px rgba(255,180,84,.6);
+  font-size: 16.5px; line-height: 1.5; opacity: 0;
+}
+.intro-ask .mono { font-size: 11px; letter-spacing: .16em; color: var(--cyan); margin-bottom: 8px; }
+.intro-ask h2 { font-size: 24px; margin-bottom: 6px; letter-spacing: -0.02em; }
+.intro-actions { position: absolute; left: 0; right: 0; bottom: 7vh; display: flex; justify-content: center; opacity: 0; }
+.btn-big { font-size: 18px; padding: 18px 34px; border-radius: 16px; box-shadow: 0 0 50px -6px rgba(255,180,84,.85); }
+.muted-btn {
+  position: fixed; left: 0; top: 0; z-index: 1052; font-family: var(--f-display); font-size: 14px; padding: 11px 18px; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.25); color: var(--mid); background: rgba(255,255,255,.05); white-space: nowrap; opacity: 0;
+  transition: border-color .2s, color .2s;
+}
+.muted-btn.tired { border-color: rgba(251,191,36,.45); color: var(--amber); }
+.taunt { position: fixed; z-index: 1053; font-size: 12.5px; color: var(--amber); pointer-events: none; white-space: nowrap; opacity: 0; }
+
+/* ---------- smoke panel ---------- */
+.smoke { position: fixed; inset: 0; z-index: 1060; display: grid; place-items: center; background: rgba(6,9,18,.28); }
+#smoke-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.smoke-panel {
+  position: relative; width: min(1040px, 94vw); height: min(76vh, 720px);
+  display: flex; flex-direction: column; isolation: isolate;
+}
+/* the cloud: frosted glass cut into a billowy shape with soft, dissolving edges */
+.smoke-cloud { position: absolute; inset: -80px -110px; z-index: -1; pointer-events: none; }
+.smoke-cloud::before {
+  content: ''; position: absolute; inset: 0;
+  backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  background:
+    radial-gradient(ellipse 50% 46% at 50% 50%, rgba(16,15,40,.78), rgba(16,15,40,.5) 70%, transparent 100%),
+    radial-gradient(ellipse 22% 26% at 14% 26%, rgba(200,205,250,.16), transparent 70%),
+    radial-gradient(ellipse 26% 22% at 42% 10%, rgba(200,205,250,.14), transparent 70%),
+    radial-gradient(ellipse 24% 24% at 76% 14%, rgba(200,205,250,.15), transparent 70%),
+    radial-gradient(ellipse 20% 28% at 92% 52%, rgba(200,205,250,.13), transparent 70%),
+    radial-gradient(ellipse 26% 22% at 70% 90%, rgba(200,205,250,.14), transparent 70%),
+    radial-gradient(ellipse 24% 22% at 30% 88%, rgba(200,205,250,.15), transparent 70%),
+    radial-gradient(ellipse 18% 26% at 7% 64%, rgba(200,205,250,.13), transparent 70%);
+  -webkit-mask-image:
+    radial-gradient(ellipse 44% 42% at 50% 50%, #000 78%, transparent 100%),
+    radial-gradient(ellipse 20% 24% at 16% 28%, #000 45%, transparent 100%),
+    radial-gradient(ellipse 22% 20% at 40% 13%, #000 45%, transparent 100%),
+    radial-gradient(ellipse 22% 22% at 70% 15%, #000 45%, transparent 100%),
+    radial-gradient(ellipse 18% 26% at 88% 40%, #000 45%, transparent 100%),
+    radial-gradient(ellipse 20% 22% at 84% 76%, #000 45%, transparent 100%),
+    radial-gradient(ellipse 24% 20% at 56% 88%, #000 45%, transparent 100%),
+    radial-gradient(ellipse 22% 22% at 24% 84%, #000 45%, transparent 100%),
+    radial-gradient(ellipse 16% 24% at 10% 58%, #000 45%, transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 44% 42% at 50% 50%, #000 78%, transparent 100%),
+    radial-gradient(ellipse 20% 24% at 16% 28%, #000 45%, transparent 100%),
+    radial-gradient(ellipse 22% 20% at 40% 13%, #000 45%, transparent 100%),
+    radial-gradient(ellipse 22% 22% at 70% 15%, #000 45%, transparent 100%),
+    radial-gradient(ellipse 18% 26% at 88% 40%, #000 45%, transparent 100%),
+    radial-gradient(ellipse 20% 22% at 84% 76%, #000 45%, transparent 100%),
+    radial-gradient(ellipse 24% 20% at 56% 88%, #000 45%, transparent 100%),
+    radial-gradient(ellipse 22% 22% at 24% 84%, #000 45%, transparent 100%),
+    radial-gradient(ellipse 16% 24% at 10% 58%, #000 45%, transparent 100%);
+}
+/* drifting puffs around the rim */
+.smoke-cloud i { position: absolute; width: var(--s, 260px); aspect-ratio: 1; border-radius: 50%; left: var(--x); top: var(--y); translate: -50% -50%;
+  background: radial-gradient(closest-side, rgba(205,210,250,.2), rgba(170,175,235,.08) 55%, transparent); filter: blur(10px);
+  animation: puff var(--d, 11s) ease-in-out infinite alternate; animation-delay: var(--dl, 0s); }
+@keyframes puff { from { transform: translate(0, 0) scale(1); } to { transform: translate(var(--mx, 24px), var(--my, -18px)) scale(1.18); } }
+@media (prefers-reduced-motion: reduce) { .smoke-cloud i { animation: none; } }
+.smoke-close { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border-radius: 50%; z-index: 5; display: grid; place-items: center; background: rgba(15,22,38,.6); border: 1px solid rgba(255,180,84,.4); transition: transform .35s var(--ease-spring), box-shadow .3s; }
+.smoke-close::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; background: conic-gradient(from 0deg, transparent, var(--cyan), transparent 40%); -webkit-mask: radial-gradient(circle, transparent 25px, #000 26px); mask: radial-gradient(circle, transparent 25px, #000 26px); animation: spin2 2.4s linear infinite; }
+@keyframes spin2 { to { transform: rotate(360deg); } }
+.smoke-close span { position: absolute; width: 18px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .35s var(--ease-spring), background .2s; }
+.smoke-close span:first-child { transform: rotate(45deg); } .smoke-close span:last-child { transform: rotate(-45deg); }
+.smoke-close:hover { transform: rotate(90deg) scale(1.08); box-shadow: 0 0 24px -2px var(--cyan); }
+.smoke-close:hover span { background: var(--cyan); }
+.smoke-close.poked { animation: poked .4s; }
+@keyframes poked { 40% { transform: scale(.8); } }
+.smoke-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 26px 30px 22px; }
+
+/* slideshow inside smoke */
+.slides { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+.slides-robot-slot { display: none; }
+.slides-main { min-height: 0; display: flex; flex-direction: column; }
+.slides-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-right: 60px; }
+.slides-head .mono { font-size: 11px; letter-spacing: .16em; color: var(--cyan); }
+.slides-stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; margin: 14px 0; }
+.slides-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.12); background: #fff; }
+.slide-info { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.slide-info h3 { font-size: clamp(18px, 2vw, 24px); letter-spacing: -0.01em; }
+.slide-info p { color: var(--mid); font-size: 13.5px; }
+.slide-rank { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .14em; color: var(--amber); border: 1px solid rgba(251,191,36,.35); background: rgba(251,191,36,.07); padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
+.slide-nav { display: flex; align-items: center; gap: 12px; }
+.slide-nav button.arrow { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2); font-size: 19px; background: rgba(15,22,38,.5); transition: border-color .2s, transform .2s; }
+.slide-nav button.arrow:hover { border-color: var(--cyan); transform: scale(1.06); }
+.dots { display: flex; gap: 6px; }
+.dots button { width: 8px; height: 8px; border-radius: 4px; background: var(--line-2); transition: width .3s var(--ease-out), background .3s; }
+.dots button.on { width: 24px; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+/* the certificate name and the arrows sit bottom-right, just left of Korosuke in the corner */
+.slides .slide-info { justify-content: flex-end; text-align: right; padding-right: max(0px, calc(200px - (100vw - min(1040px, 94vw)) / 2)); }
+/* Korosuke pressing the next button himself */
+.slide-nav button.arrow.robot-press { transform: scale(.86); border-color: var(--cyan); box-shadow: 0 0 22px -2px var(--cyan), inset 0 0 12px rgba(79,233,255,.35); color: var(--cyan); transition: transform .08s, box-shadow .08s; }
+.robot-next { font-size: 12.5px; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255,180,84,.35); color: #FFD9A6; }
+
+/* doc viewer inside smoke */
+.docs { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
+.docs-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-right: 60px; }
+.docs-top .seg { margin-right: auto; }
+.docs-top a { font-size: 13px; text-decoration: none; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line-2); }
+.docs-top a:hover { border-color: var(--cyan); }
+.docs-frame { flex: 1; min-height: 0; border-radius: 14px; overflow: hidden; background: #2a2a35; border: 1px solid var(--line); }
+.docs-frame iframe { width: 100%; height: 100%; border: 0; }
+.docs-mobile { flex: 1; display: grid; place-items: center; text-align: center; color: var(--mid); gap: 14px; }
+
+/* props overlay for gags (stick tip / burst) */
+.burst { position: fixed; z-index: 1105; pointer-events: none; font-family: var(--f-display); font-weight: 700; color: var(--amber); font-size: 18px; text-shadow: 0 0 12px rgba(251,191,36,.6); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 760px) {
+  .korosuke { width: 104px; height: 140px; right: 10px; left: auto; bottom: 10px; }
+  .bubble { font-size: 13.5px; }
+  .chat { right: 8px; left: 8px; width: auto; bottom: 8px; height: min(70vh, 560px); }
+  .intro-ask { left: 50%; top: auto; bottom: calc(7vh + 86px); transform: translateX(-50%); width: min(340px, 90vw); border-radius: 20px; font-size: 15px; }
+  .smoke-panel { height: 82vh; }
+  .smoke-cloud { inset: -40px -30px; }
+  .smoke-cloud i { --s: 160px; }
+  .smoke-body { padding: 18px 16px 16px; }
+  .slides { grid-template-columns: 1fr; }
+  .slides-robot-slot { display: none; }
+  .slides .slide-info { justify-content: space-between; text-align: left; padding-right: 0; }
+}
+
+/* ---------- gag props drawn over the page (gags.js) ---------- */
+#gag-layer { position: fixed; inset: 0; z-index: 1105; pointer-events: none; }
+.gag-stick { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.gag-stick .pole { position: absolute; left: 0; top: -5px; height: 10px; border-radius: 5px; background: linear-gradient(#e0a86e, #a8683a); box-shadow: 0 3px 6px rgba(0,0,0,.45); }
+.gag-stick .glove { position: absolute; left: 0; top: 0; width: 86px; height: 86px; }
+.glove-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 8px rgba(0,0,0,.45)); }
+.glove-svg .palm, .glove-svg .fing { fill: #fff; stroke: #1a1d2c; stroke-width: 3; }
+.glove-svg .cuff { fill: #e6dcc8; stroke: #1a1d2c; stroke-width: 3; }
+.glove-svg .crease { fill: none; stroke: #1a1d2c; stroke-width: 2; stroke-linecap: round; }
+.gag-can { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; }
+.can-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 14px rgba(0,0,0,.5)); }
+.can-led { animation: pulse .5s infinite; }
+.gag-hose { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gag-hose .hose { fill: none; stroke: #2a2f42; stroke-width: 15; stroke-linecap: round; }
+.gag-hose .hose-rib { fill: none; stroke: #535b74; stroke-width: 15; stroke-dasharray: 3 8; }
+.gag-noz { position: absolute; left: 0; top: 0; width: 120px; height: 40px; }
+.noz-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 6px rgba(0,0,0,.45)); }
+  border-radius: 50%; background: linear-gradient(90deg, rgba(255,214,160,0), rgba(255,214,160,.7) 60%, rgba(255,255,255,.95)); filter: blur(2px); }
+.k-float { position: fixed; left: 0; top: 0; z-index: 1106; pointer-events: none; font-family: var(--f-hand); font-weight: 700; font-size: 26px; color: #FFE2B0; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+/* the gadget reveal burst (gadget.js): behind Korosuke */
+.reveal-flash { position: fixed; z-index: 1099; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,250,220,.95) 0 6%, rgba(255,214,140,.55) 14%, rgba(255,180,84,0) 62%),
+              repeating-conic-gradient(rgba(255,226,160,.45) 0 6deg, rgba(255,226,160,0) 6deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%); mask: radial-gradient(circle, #000 30%, transparent 70%); }
+.gag-noz { width: 84px; height: 28px; }
+.gag-hose .hose, .gag-hose .hose-rib { stroke-width: 10px; }
